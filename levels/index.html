@@ -35,7 +35,7 @@
       const contenedor = document.getElementById("contenedor-niveles");
 
       try {
-        const respuestaOrden = await fetch("datos/orden.json");
+        const respuestaOrden = await fetch("datos/orden.js");
         const listaOrden = await respuestaOrden.json();
 
         if (!listaOrden || listaOrden.length === 0) {
