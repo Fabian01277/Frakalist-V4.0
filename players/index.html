@@ -9,7 +9,7 @@
 
     async function iniciarPlayers() {
       try {
-        const resOrden = await fetch("../levels/datos/orden.json");
+        const resOrden = await fetch("../levels/datos/orden.js");
         const listaOrden = await resOrden.json();
         const promesas = listaOrden.map(archivo =>
           fetch(`../levels/datos/niveles/${archivo}.json`)
