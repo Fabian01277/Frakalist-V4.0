@@ -1,3 +1,1 @@
-[
-  "slaughterhouse"
-]
+const ordenNiveles = [ "slaughterhouse" ];
