@@ -312,3 +312,34 @@ iframe {
   border-color: #fca5a5 !important;
   box-shadow: 0 10px 28px rgba(239, 68, 68, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
+
+/* =========================================================
+   TARJETAS Y DETALLE DE NIVELES (levels/index.html)
+   ========================================================= */
+.nivel,
+.item-nivel,
+.tarjeta-nivel {
+  max-width: 780px;
+  margin: 16px auto;
+  padding: 20px 26px;
+  background: rgba(18, 10, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  text-align: left;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.nivel:hover,
+.item-nivel:hover,
+.tarjeta-nivel:hover {
+  transform: translateY(-3px);
+  border-color: rgba(248, 113, 113, 0.65);
+}
+
+#vista-detalle,
+#detalle-nivel {
+  max-width: 820px;
+  margin: 20px auto;
+}
