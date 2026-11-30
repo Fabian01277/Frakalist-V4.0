@@ -1,312 +1,251 @@
+/* =========================================================
+   ESTILOS GENERALES Y FONDO TOPOGRÁFICO OSCURO
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  background-color: darkred;
-  background-image: linear-gradient(rgba(35, 0, 0, 0.72), rgba(30, 0, 0, 0.85)), url("https://i.pinimg.com/originals/94/1b/a6/941ba641f2e173af13f65c617bf7595c.gif");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  color: white;
   font-family: 'Science Gothic', sans-serif;
+  color: #ffffff;
+  background-color: #160a0a;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(153, 27, 27, 0.28), transparent 65%),
+    repeating-radial-gradient(circle at 20% 30%, transparent 0, transparent 28px, rgba(255, 255, 255, 0.03) 29px, transparent 30px);
+  min-height: 100vh;
+  padding: 40px 20px 80px 20px;
   text-align: center;
-  padding: 30px 16px;
-}
-
-h1 {
-  font-size: clamp(28px, 6vw, 55px);
-  font-weight: 600;
-  text-transform: uppercase;
-  word-break: break-word;
-  margin-top: 35px;
-  background: linear-gradient(100deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.25) 45%, rgba(255,255,255,0.85) 55%, rgba(255,255,255,0.15) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.75);
-  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.8));
-}
-
-button {
-  background-color: #22c55e;
-  color: black;
-  padding: 10px 30px;
-  border: none;
-  border-radius: 90px;
-  font-size: 20px;
-  font-family: 'Science Gothic', sans-serif;
-  cursor: pointer;
-  margin: 5px;
-}
-
-.naranja {
-  background-color: orange;
-  color: white;
-}
-
-.hanky {
-  background-color: purple;
-  color: white;
 }
 
 .oculto {
-  display: none;
+  display: none !important;
 }
 
-/* CONTENEDOR DE LÍDERES EN INICIO */
-.contenedor-lideres {
+/* =========================================================
+   PÁGINA DE INICIO (HERO Y LÍDERES)
+   ========================================================= */
+.contenedor-inicio {
+  max-width: 960px;
+  margin: 25px auto 0 auto;
+}
+
+.titulo-principal {
+  font-size: clamp(34px, 6vw, 62px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.8));
+}
+
+.subtitulo-inicio {
+  font-size: 16px;
+  color: #e2e8f0;
+  max-width: 760px;
+  margin: 0 auto 28px auto;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   BOTONES MODERNOS UNIFORMES DEL INICIO
+   ========================================================= */
+.grupo-botones-inicio {
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 18px;
   flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 25px;
+  margin: 28px 0 44px 0;
 }
 
-.lider-card {
+.btn-hero {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 180px;
+  padding: 15px 30px;
+  border-radius: 14px;
+  font-family: 'Science Gothic', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(127, 29, 29, 0.16));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.5s ease;
+}
+
+.btn-hero:hover::before {
+  left: 140%;
+}
+
+.btn-hero:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.48), rgba(153, 27, 27, 0.3));
+  border-color: #fca5a5;
+  box-shadow: 0 10px 28px rgba(239, 68, 68, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-hero:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* =========================================================
+   FRAKA LIDERS
+   ========================================================= */
+.titulo-lideres {
+  font-size: 24px;
+  margin-bottom: 22px;
+  letter-spacing: 1px;
+}
+
+.grid-lideres {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tarjeta-lider {
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.65);
-  border-radius: 16px;
-  padding: 15px;
-  width: 110px;
-  text-decoration: none;
-  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 18px 20px;
+  width: 155px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  gap: 12px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.lider-card:hover {
-  transform: translateY(-6px) scale(1.05);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #ffffff;
+.tarjeta-lider:hover {
+  transform: translateY(-5px);
+  border-color: rgba(248, 113, 113, 0.6);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
 }
 
-.lider-card img {
-  width: 65px;
-  height: 65px;
-  border-radius: 10px;
-  margin-bottom: 10px;
+.tarjeta-lider img {
+  width: 82px;
+  height: 82px;
+  border-radius: 14px;
   object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
-.lider-card span {
-  font-weight: bold;
+.tarjeta-lider span {
   font-size: 14px;
-  color: #fde047;
+  font-weight: 700;
+  color: #f8fafc;
 }
 
-/* TARJETAS EN CRISTAL LIGERO */
-.tarjeta, .tarjeta-jugador, .tarjeta-regla {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 22px;
+/* =========================================================
+   BOTONES Y TARJETAS DE SECCIONES (LISTA, JUGADORES, REGLAS)
+   ========================================================= */
+h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 15px 0 22px 0;
+  letter-spacing: 2px;
+}
+
+button {
+  font-family: 'Science Gothic', sans-serif;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #052e16;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  cursor: pointer;
+  margin: 10px 0 24px 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
+}
+
+.tarjeta-nivel,
+.tarjeta-jugador,
+.tarjeta-regla {
+  max-width: 780px;
+  margin: 16px auto;
+  padding: 22px 26px;
+  background: rgba(20, 10, 10, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 18px;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.6);
-  border-left: 1.5px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.tarjeta:hover, .tarjeta-jugador:hover, .tarjeta-regla:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.85);
+.tarjeta-nivel:hover,
+.tarjeta-jugador:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
-.tarjeta h2, .tarjeta-jugador h2, .tarjeta-regla h2 {
-  margin: 0 0 8px 0;
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+.tarjeta-nivel h2,
+.tarjeta-jugador h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
-  gap: 10px;
 }
 
-.tarjeta p, .tarjeta-jugador p, .tarjeta-regla p {
-  margin: 0;
-  color: #f8fafc;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+.tarjeta-nivel p,
+.tarjeta-jugador p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .badge-puntos {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: #ffffff;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 14px;
-  display: inline-block;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-/* TARJETA ESPECIAL DE CAMPEÓN PARA EL FRAKA DEL MES */
-.tarjeta-fraka-mes {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22) 0%, rgba(120, 10, 10, 0.65) 50%, rgba(251, 191, 36, 0.15) 100%);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  max-width: 600px;
-  margin: 25px auto;
-  padding: 28px 22px 24px 22px;
-  border-radius: 22px;
-  border: 2px solid #fbbf24;
-  box-shadow: 0 0 30px rgba(251, 191, 36, 0.35), inset 0 0 20px rgba(251, 191, 36, 0.15);
-  text-align: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.tarjeta-fraka-mes:hover {
-  transform: translateY(-5px) scale(1.01);
-  box-shadow: 0 0 40px rgba(251, 191, 36, 0.6), inset 0 0 25px rgba(251, 191, 36, 0.25);
-}
-
-.avatar-con-corona {
-  position: relative;
-  display: inline-block;
-  margin-top: 18px;
-  margin-bottom: 8px;
-}
-
-.corona-flotante {
-  position: absolute;
-  top: -26px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-6deg);
-  font-size: 34px;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
-}
-
-.tarjeta iframe {
-  width: 100%;
-  height: 280px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 12px;
-  margin-top: 15px;
-}
-
-/* BARRA DE PROGRESO PARA CARRERA EN NIVEL */
-.barra-fondo {
-  width: 100%;
-  height: 14px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 99px;
-  overflow: hidden;
-  margin-top: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.barra-relleno {
-  height: 100%;
-  background: linear-gradient(90deg, #22c55e, #fbbf24);
-  border-radius: 99px;
-  transition: width 0.4s ease;
-}
-
-/* MENÚ HAMBURGUESA (☰) */
-.btn-hamburguesa {
-  position: fixed;
-  top: 18px;
-  left: 18px;
-  z-index: 1001;
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
   border-radius: 12px;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  margin: 0;
-  font-size: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s, background 0.2s;
-}
-
-.btn-hamburguesa:hover {
-  background: rgba(255, 255, 255, 0.18);
-  transform: scale(1.06);
-}
-
-.mini-menu {
-  position: fixed;
-  top: 76px;
-  left: 18px;
-  z-index: 1000;
-  width: 250px;
-  background: rgba(15, 0, 0, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.65);
-  border-radius: 16px;
-  padding: 12px;
-  text-align: left;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mini-menu.abierto {
-  display: flex;
-}
-
-.mini-menu-item {
-  background: rgba(255, 255, 255, 0.05);
-  color: white;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 10px 14px;
-  margin: 0;
-  font-size: 15px;
-  text-align: left;
-  width: 100%;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
-}
-
-.mini-menu-item:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: translateX(4px);
-}
-
-.mini-menu-divisor {
-  border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  margin: 6px 0;
-}
-
-.btn-discord {
-  background: #5865F2;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 11px 14px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: bold;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-shadow: 0 4px 12px rgba(88, 101, 242, 0.45);
-  transition: background 0.2s, transform 0.15s;
-}
-
-.btn-discord:hover {
-  background: #4752C4;
-  transform: scale(1.02);
+  margin: 14px 0;
+  background: #000000;
 }
