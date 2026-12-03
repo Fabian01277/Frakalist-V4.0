@@ -220,10 +220,10 @@ iframe {
    ========================================================= */
 .tarjeta-jugador {
   max-width: 780px;
-  margin: 22px 22px;
+  margin: 22px auto;
   padding: 22px 26px;
   background: rgba(255, 255, 255, 0.10);
-  border: px solid rgba(255, 255, 255, 0.1);
+  border: 0px solid rgba(255, 255, 255, 0.1);
   border-radius: 15px;
   text-align: left;
   backdrop-filter: blur(8px);
