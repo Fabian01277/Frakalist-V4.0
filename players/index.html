@@ -64,46 +64,50 @@
       }
 
       rankingGlobal = listaJugadores.map(jugador => {
-        // Niveles verificados por este jugador
+        // Niveles verificados por este jugador en la lista oficial
         const verificados = nivelesOrdenados
           .map((n, idx) => ({ ...n, top: idx + 1 }))
           .filter(n => n.verificador.toLowerCase() === jugador.nombre.toLowerCase());
 
-        // Niveles creados por este jugador
+        // Niveles creados por este jugador en la lista oficial
         const creados = nivelesOrdenados
           .map((n, idx) => ({ ...n, top: idx + 1 }))
           .filter(n => n.creador.toLowerCase() === jugador.nombre.toLowerCase());
 
-        // Unir niveles completados + niveles verificados sin duplicarlos
-        const todosCompletadosNombres = [...jugador.nivelesCompletados];
+        // Unir niveles completados + verificados sin duplicados
+        const combinados = [...jugador.nivelesCompletados];
         verificados.forEach(ver => {
-          const yaEsta = todosCompletadosNombres.some(n => n.toLowerCase() === ver.nombre.toLowerCase());
+          const yaEsta = combinados.some(n => n.toLowerCase() === ver.nombre.toLowerCase());
           if (!yaEsta) {
-            todosCompletadosNombres.push(ver.nombre);
+            combinados.push(ver.nombre);
           }
         });
+
+        // Filtrar SOLO los niveles que existen en la lista oficial y ordenarlos por Top
+        const completadosValidos = combinados
+          .map(nombreNivel => {
+            const indexNivel = nivelesOrdenados.findIndex(n => n.nombre.toLowerCase() === nombreNivel.toLowerCase());
+            return indexNivel !== -1 ? { nombre: nivelesOrdenados[indexNivel].nombre, index: indexNivel } : null;
+          })
+          .filter(item => item !== null)
+          .sort((a, b) => a.index - b.index);
 
         let totalPuntos = 0;
         let recordMasDificil = "Ninguno";
-        let mejorTop = 999;
 
-        todosCompletadosNombres.forEach(nombreNivel => {
-          const indexNivel = nivelesOrdenados.findIndex(n => n.nombre.toLowerCase() === nombreNivel.toLowerCase());
-          if (indexNivel !== -1) {
-            totalPuntos += calcularPuntosPorTop(indexNivel);
-            if (indexNivel < mejorTop) {
-              mejorTop = indexNivel;
-              recordMasDificil = `#${indexNivel + 1} - ${nivelesOrdenados[indexNivel].nombre}`;
-            }
-          }
-        });
+        if (completadosValidos.length > 0) {
+          recordMasDificil = `#${completadosValidos[0].index + 1} - ${completadosValidos[0].nombre}`;
+          completadosValidos.forEach(item => {
+            totalPuntos += calcularPuntosPorTop(item.index);
+          });
+        }
 
         return {
           nombre: jugador.nombre,
           fotoPerfil: jugador.fotoPerfil,
           puntos: totalPuntos,
           hardest: recordMasDificil,
-          completadosLista: todosCompletadosNombres,
+          completadosLista: completadosValidos,
           verificados: verificados,
           creados: creados
         };
@@ -137,11 +141,7 @@
         : `<button disabled style="font-size: 24px; padding: 8px 24px; opacity: 0.3; cursor: not-allowed;">→</button>`;
 
       const completadosHTML = jug.completadosLista.length > 0
-        ? jug.completadosLista.map(nombre => {
-            const idx = nivelesOrdenados.findIndex(n => n.nombre.toLowerCase() === nombre.toLowerCase());
-            const texto = idx !== -1 ? `#${idx + 1} - ${nivelesOrdenados[idx].nombre}` : nombre;
-            return `<span class="badge-puntos" style="margin: 4px; display: inline-block;">🏆 ${texto}</span>`;
-          }).join("")
+        ? jug.completadosLista.map(item => `<span class="badge-puntos" style="margin: 4px; display: inline-block;">🏆 #${item.index + 1} - ${item.nombre}</span>`).join("")
         : "<p>Ningún nivel completado aún.</p>";
 
       const verificadosHTML = jug.verificados.length > 0
