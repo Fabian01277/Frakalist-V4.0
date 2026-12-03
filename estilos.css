@@ -140,8 +140,8 @@ button {
    TARJETA DE JUGADORES (EXCLUSIVA PARA RANKING Y PERFIL)
    ========================================================= */
 .tarjeta-jugador {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.0);
+  backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(4px);
   max-width: 200px;
   margin: 20px auto;
