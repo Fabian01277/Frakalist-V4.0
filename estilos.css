@@ -96,8 +96,8 @@ button {
   color: #fde047;
 }
 
-/* TARJETAS EN CRISTAL LIGERO (NIVELES Y REGLAS) */
-.tarjeta, .tarjeta-regla {
+/* TARJETAS EN CRISTAL LIGERO */
+.tarjeta, .tarjeta-jugador, .tarjeta-regla {
   background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -113,13 +113,13 @@ button {
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.tarjeta:hover, .tarjeta-regla:hover {
+.tarjeta:hover, .tarjeta-jugador:hover, .tarjeta-regla:hover {
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.09);
   border-color: rgba(255, 255, 255, 0.85);
 }
 
-.tarjeta h2, .tarjeta-regla h2 {
+.tarjeta h2, .tarjeta-jugador h2, .tarjeta-regla h2 {
   margin: 0 0 8px 0;
   color: #ffffff;
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
@@ -130,62 +130,10 @@ button {
   gap: 10px;
 }
 
-.tarjeta p, .tarjeta-regla p {
+.tarjeta p, .tarjeta-jugador p, .tarjeta-regla p {
   margin: 0;
   color: #f8fafc;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-}
-
-/* =========================================================
-   TARJETA DE JUGADORES (EXCLUSIVA PARA RANKING Y PERFIL)
-   ========================================================= */
-.tarjeta-jugador {
-  background: rgba(255, 255, 255, 0.0);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(4px);
-  max-width: 200px;
-  margin: 20px auto;
-  padding: 22px;
-  border-radius: 6px;
-  text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.6);
-  border-left: 1.5px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.tarjeta-jugador:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.85);
-}
-
-.tarjeta-jugador h2 {
-  margin: 0 0 8px 0;
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.tarjeta-jugador p {
-  margin: 0;
-  color: #f8fafc;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-}
-
-/* Pastilla de puntos solo dentro de tarjetas de jugador */
-.tarjeta-jugador .badge-puntos {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: #ffffff;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 14px;
 }
 
 .badge-puntos {
