@@ -183,7 +183,7 @@ button {
   font-weight: 700;
   font-size: 15px;
   border: none;
-  border-radius: 999px;
+  border-radius: 0px;
   padding: 12px 26px;
   cursor: pointer;
   margin: 10px 0 24px 0;
