@@ -143,7 +143,7 @@ h1, h2 {
 .tarjeta-lider {
   position: relative;
   background: rgba(15, 8, 8, 0.85);
-  border-radius: 12px;
+  border-radius:20px;
   padding: 20px 18px;
   width: 170px;
   display: flex;
