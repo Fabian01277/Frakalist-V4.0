@@ -220,7 +220,7 @@ iframe {
    TARJETAS DE JUGADORES (EXCLUSIVA PARA players/index.html)
    ========================================================= */
 .tarjeta-jugador {
-  max-width: 780px;
+  max-width: 280px;
   margin: 22px auto;
   padding: 22px 26px;
   background: rgba(255, 255, 255, 0.10);
