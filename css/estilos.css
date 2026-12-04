@@ -143,13 +143,13 @@ h1, h2 {
 .tarjeta-lider {
   position: relative;
   background: rgba(15, 8, 8, 0.85);
-  border-radius:20px;
+  border-radius: 12px;
   padding: 20px 18px;
   width: 170px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: px;
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 25px rgba(220, 38, 38, 0.45);
   overflow: hidden;
