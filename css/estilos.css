@@ -8,7 +8,9 @@
 }
 
 body {
-  padding-top: 60px;
+  padding: 60px 20px 80px 20px;
+  min-height: 100vh;
+  text-align: center;
   font-family: 'Science Gothic', sans-serif;
   color: #ffffff;
   background-color: #160a0a;
@@ -18,6 +20,7 @@ body {
   background-size: cover;
   background-position: center center;
   background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 h1, h2 {
@@ -37,6 +40,7 @@ h1, h2 {
 .contenedor-inicio {
   max-width: 960px;
   margin: 25px auto 0 auto;
+  text-align: center;
 }
 
 .titulo-principal {
@@ -67,7 +71,7 @@ h1, h2 {
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
-  margin: 28px 0 44px 0;
+  margin: 28px auto 44px auto;
 }
 
 .btn-hero {
@@ -87,7 +91,7 @@ h1, h2 {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(5px);
-  border: 0px solid rgba(248, 113, 113, 0.65) !important;
+  border: none !important;
   box-shadow: 0 6px 20px rgba(220, 38, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   cursor: pointer;
   overflow: hidden;
@@ -113,7 +117,6 @@ h1, h2 {
 .btn-hero:hover {
   transform: translateY(-4px) scale(1.03);
   background: linear-gradient(135deg, rgba(239, 68, 68, 0.55), rgba(153, 27, 27, 0.38)) !important;
-  border-color: #fca5a5 !important;
   box-shadow: 0 10px 28px rgba(239, 68, 68, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -176,11 +179,16 @@ h1, h2 {
    ========================================================= */
 h1 {
   font-size: clamp(28px, 5vw, 44px);
-  margin: 15px 0 22px 0;
+  margin: 15px auto 22px auto;
   letter-spacing: 2px;
+  text-align: center;
 }
 
 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-family: 'Science Gothic', sans-serif;
   background: rgba(255, 225, 252, 0.10);
   color: white;
@@ -188,16 +196,16 @@ button {
   font-size: 15px;
   border: none;
   border-radius: 10px;
-  padding: 12px 12px;
+  padding: 12px 22px;
   cursor: pointer;
-  margin: 10px 0 24px 0;
+  margin: 10px auto 24px auto;
   backdrop-filter: blur(5px);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(34, 197, 94, 04);
+  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
 }
 
 .badge-puntos {
@@ -224,11 +232,12 @@ iframe {
    TARJETAS DE JUGADORES (EXCLUSIVA PARA players/index.html)
    ========================================================= */
 .tarjeta-jugador {
-  max-width: 280px;
+  width: 90%;
+  max-width: 540px;
   margin: 22px auto;
   padding: 22px 26px;
   background: rgba(255, 255, 255, 0.10);
-  border: 0px solid rgba(255, 255, 255, 0.1);
+  border: none;
   border-radius: 15px;
   text-align: left;
   backdrop-filter: blur(5px);
@@ -238,7 +247,6 @@ iframe {
 
 .tarjeta-jugador:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .tarjeta-jugador h2 {
@@ -257,7 +265,6 @@ iframe {
   line-height: 1.5;
 }
 
-/* Pastilla de puntos solo dentro de tarjetas de jugador */
 .tarjeta-jugador .badge-puntos {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.28);
