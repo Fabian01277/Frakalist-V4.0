@@ -70,6 +70,7 @@ function procesarCallbackDiscord(callbackFinal) {
             id: userData.id,
             username: userData.global_name || userData.username,
             avatar: avatarUrl,
+            accessToken: accessToken,
             isOwner: userRoles.includes(DISCORD_CONFIG.roles.owner),
             isHelper: userRoles.includes(DISCORD_CONFIG.roles.helper),
             isVip: userRoles.includes(DISCORD_CONFIG.roles.vip)
