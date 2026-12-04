@@ -142,25 +142,34 @@ h1, h2 {
 
 .tarjeta-lider {
   position: relative;
-  background: rgba(15, 8, 8, 0.82);
-  border: 18px solid transparent;
-  border-image-source: url("../src/df3ed460975bd7adc4a1a66bc3a79d6d.gif");
-  border-image-slice: 12% 12% 16% 12%;
-  border-image-repeat: stretch;
-  padding: 14px 10px;
+  background: rgba(15, 8, 8, 0.85);
+  border-radius: 12px;
+  padding: 20px 18px;
   width: 170px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   backdrop-filter: blur(8px);
-  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.45);
+  overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Capa del marco GIF animado encima con centro negro transparente */
+.tarjeta-lider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../src/df3ed460975bd7adc4a1a66bc3a79d6d.gif") center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .tarjeta-lider:hover {
   transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 12px 32px rgba(239, 68, 68, 0.65);
+  box-shadow: 0 12px 32px rgba(239, 68, 68, 0.75);
 }
 
 .tarjeta-lider img {
