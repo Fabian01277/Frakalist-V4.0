@@ -174,13 +174,13 @@
     function abrirDetalleJugador(index) {
       const jug = rankingGlobal[index];
 
-      const botonAnterior = index > 0
-        ? `<button onclick="abrirDetalleJugador(${index - 1})" style="font-size: 24px; padding: 8px 24px;">←</button>`
-        : `<button disabled style="font-size: 24px; padding: 8px 24px; opacity: 0.3; cursor: not-allowed;">←</button>`;
+const botonAnterior = index > 0
+        ? `<button onclick="abrirDetalleJugador(${index - 1})" style="padding: 10px 24px;"><img src="../src/left.png" alt="Anterior" style="width: 24px; height: 24px; vertical-align: middle;"></button>`
+        : `<button disabled style="padding: 10px 24px; opacity: 0.3; cursor: not-allowed;"><img src="../src/left.png" alt="Anterior" style="width: 24px; height: 24px; vertical-align: middle;"></button>`;
 
       const botonSiguiente = index < rankingGlobal.length - 1
-        ? `<button onclick="abrirDetalleJugador(${index + 1})" style="font-size: 24px; padding: 8px 24px;">→</button>`
-        : `<button disabled style="font-size: 24px; padding: 8px 24px; opacity: 0.3; cursor: not-allowed;">→</button>`;
+        ? `<button onclick="abrirDetalleJugador(${index + 1})" style="padding: 10px 24px;"><img src="../src/right.png" alt="Siguiente" style="width: 24px; height: 24px; vertical-align: middle;"></button>`
+        : `<button disabled style="padding: 10px 24px; opacity: 0.3; cursor: not-allowed;"><img src="../src/right.png" alt="Siguiente" style="width: 24px; height: 24px; vertical-align: middle;"></button>`;
 
       const badgeVipDetalle = jug.esVip
         ? `<span style="background: rgba(192, 132, 252, 0.22); border: 1px solid #c084fc; color: #e9d5ff; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-left: 8px; vertical-align: middle;">⭐ Fraka VIP</span>`
