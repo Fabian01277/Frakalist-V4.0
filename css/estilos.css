@@ -191,6 +191,14 @@ button {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.btn-volver {
+  background-image: url("../src/left.png");
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 16px 16px;
+  padding-left: 38px;
+}
+
 button:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(34, 197, 94, 04);
