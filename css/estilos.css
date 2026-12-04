@@ -178,8 +178,8 @@ h1 {
 
 button {
   font-family: 'Science Gothic', sans-serif;
-  background: linear-gradient(75deg, white, white);
-  color: white;
+  background: linear-gradient(75deg, white, white 0.2);
+  color: black;
   font-weight: 700;
   font-size: 15px;
   border: none;
