@@ -9,6 +9,19 @@
 
 body {
   font-family: 'Science Gothic', sans-serif;
+  color: #ffffff;
+  /* ...el resto de tu body igual... */
+}
+
+/* Degradado real para tus títulos o textos */
+h1, h2 {
+  background-image: linear-gradient(90deg, #ffffff, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+   
+  font-family: 'Science Gothic', sans-serif;
   color: gradient(white black);
   background-color: #160a0a;
   background-image:
