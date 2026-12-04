@@ -9,7 +9,7 @@
 
 body {
   font-family: 'Science Gothic', sans-serif;
-  color: #ffffff;
+  color: gradient white black;
   background-color: #160a0a;
   background-image:
     linear-gradient(rgba(15, 8, 8, 0.68), rgba(15, 8, 8, 0.78)),
